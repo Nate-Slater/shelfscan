@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Three stacked book spines, centred inside the adaptive-icon safe zone. -->
+    <path
+        android:fillColor="#F6F1E7"
+        android:pathData="M30,38 h40 a3,3 0 0 1 3,3 v6 a3,3 0 0 1 -3,3 h-40 a3,3 0 0 1 -3,-3 v-6 a3,3 0 0 1 3,-3 z" />
+    <path
+        android:fillColor="#E7D9BC"
+        android:pathData="M28,52 h44 a3,3 0 0 1 3,3 v6 a3,3 0 0 1 -3,3 h-44 a3,3 0 0 1 -3,-3 v-6 a3,3 0 0 1 3,-3 z" />
+    <path
+        android:fillColor="#B07D2B"
+        android:pathData="M32,66 h36 a3,3 0 0 1 3,3 v6 a3,3 0 0 1 -3,3 h-36 a3,3 0 0 1 -3,-3 v-6 a3,3 0 0 1 3,-3 z" />
+</vector>
