@@ -19,6 +19,10 @@ data class Book(
     val pageCount: Int? = null,
     val coverUrl: String? = null,
     val listPriceUsd: Double? = null,
+    /** Catalogue subject strings, kept for re-classification later. */
+    val subjects: List<String> = emptyList(),
+    /** Persisted [Genre] name; null on records scanned before genre sorting. */
+    val genre: String? = null,
     val condition: Condition = Condition.GOOD,
     val notes: String = "",
     val location: String = "",
@@ -41,7 +45,13 @@ data class Book(
                 append(' ')
                 append(publisher)
             }
+            append(' ')
+            append(GenreClassifier.of(this).label)
         }
+
+    /** Genre name shown in the UI, resolved from the stored value or subjects. */
+    val genreLabel: String
+        get() = GenreClassifier.labelOf(genre, subjects)
 
     companion object {
         const val SOURCE_MANUAL = "manual"

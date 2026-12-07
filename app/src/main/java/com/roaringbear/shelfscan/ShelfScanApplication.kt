@@ -1,6 +1,8 @@
 package com.roaringbear.shelfscan
 
 import android.app.Application
+import com.roaringbear.shelfscan.audiobooks.AudioPlayer
+import com.roaringbear.shelfscan.audiobooks.LibriVoxAudio
 import com.roaringbear.shelfscan.data.BookRepository
 import com.roaringbear.shelfscan.data.LibraryStore
 import com.roaringbear.shelfscan.freecopies.FreeCopyFinder
@@ -20,6 +22,10 @@ object Services {
         private set
     lateinit var freeCopies: FreeCopyFinder
         private set
+    lateinit var librivoxAudio: LibriVoxAudio
+        private set
+    lateinit var audioPlayer: AudioPlayer
+        private set
 
     fun init(app: Application) {
         if (::repository.isInitialized) return
@@ -28,6 +34,8 @@ object Services {
         repository = BookRepository(LibraryStore(libraryFile))
         metadata = MetadataResolver(http)
         freeCopies = FreeCopyFinder(http)
+        librivoxAudio = LibriVoxAudio(http)
+        audioPlayer = AudioPlayer(app)
     }
 }
 

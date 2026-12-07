@@ -7,7 +7,9 @@ data class FreeCopy(
     val provider: String,
     val format: FreeFormat,
     val url: String,
-    val note: String? = null
+    val note: String? = null,
+    /** archive.org item id, when this copy can be streamed in the app. */
+    val identifier: String? = null
 )
 
 enum class FreeFormat(val label: String) {
