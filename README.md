@@ -77,6 +77,18 @@ Studio (Koala or newer) or a command-line SDK install.
 command-line build; Android Studio writes it for you. The Gradle wrapper pins
 Gradle 8.11.1, AGP 8.7.3 and Kotlin 2.0.21.
 
+`gradle/wrapper/gradle-wrapper.properties` is committed, but the binary
+`gradle-wrapper.jar` is not: it cannot be published through the text-only file
+API that was used to populate this repository. Either open the project in
+Android Studio and let it regenerate the wrapper, or run once:
+
+```bash
+gradle wrapper --gradle-version 8.11.1
+chmod +x gradlew
+```
+
+After that the `./gradlew` commands above work as written.
+
 Min SDK 26 (Android 8.0), target/compile SDK 35.
 
 The barcode and text models ship inside the ML Kit AARs, so scanning works
